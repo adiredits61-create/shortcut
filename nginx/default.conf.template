@@ -1,0 +1,33 @@
+# ShortCut UI: serves the static page and forwards the API to OpenShorts,
+# so the browser talks to one origin (no CORS, relative video URLs work).
+server {
+    listen 80;
+    server_name _;
+
+    # Uploads up to the backend's 2 GB limit, streamed straight through.
+    client_max_body_size 2100m;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-cache";
+    }
+
+    location ~ ^/(api|videos|thumbnails|health|docs|openapi\.json|mcp)(/|$) {
+        proxy_pass ${BACKEND_URL};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_request_buffering off;
+        proxy_buffering off;
+        proxy_connect_timeout 30s;
+        proxy_send_timeout 3600s;
+        proxy_read_timeout 3600s;
+    }
+}

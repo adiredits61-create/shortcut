@@ -1,0 +1,41 @@
+# ShortCut = the OpenShorts clipping engine + a simple interface on top.
+#
+#   docker compose up -d --build      then open http://localhost:8080
+#
+# The backend is built straight from the OpenShorts repository on GitHub,
+# so there is nothing else to clone. The first build takes a while
+# (Python + ML libraries); later starts are instant.
+name: shortcut
+
+services:
+  backend:
+    build:
+      context: https://github.com/mutonby/openshorts.git#main
+      # NVIDIA GPU: use docker-compose.gpu.yml (see README).
+    container_name: shortcut-backend
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - output:/app/output          # rendered clips (kept for the retention window)
+      - uploads:/app/uploads        # uploaded / downloaded sources
+      - models:/app/.cache/huggingface   # speech-to-text models, downloaded once
+    ports:
+      - "127.0.0.1:8000:8000"       # the raw API, for scripts; the UI does not need it
+    restart: unless-stopped
+
+  ui:
+    build: .
+    container_name: shortcut-ui
+    environment:
+      - BACKEND_URL=http://backend:8000
+    ports:
+      - "${SHORTCUT_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  output:
+  uploads:
+  models:

@@ -1,0 +1,23 @@
+# NVIDIA GPU (much faster: ~1 min instead of 5-8 for an 8-minute video).
+# Needs the NVIDIA driver + NVIDIA Container Toolkit on the host.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+#
+# and in .env:
+#   WHISPER_MODEL=large-v3-turbo
+#   WHISPER_DEVICE=cuda
+#   WHISPER_COMPUTE=float16
+#   FFMPEG_ENCODER=auto
+services:
+  backend:
+    build:
+      context: https://github.com/mutonby/openshorts.git#main
+      args:
+        GPU: "1"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, video]

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShortCut — קליפים ויראליים מסרטונים ארוכים</title>
+  <meta name="description" content="הדבק קישור לסרטון ארוך וקבל את הרגעים הכי חזקים שלו כקליפים אנכיים, עם ציון ויראליות, כותרות וטקסטים לרשתות." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <button class="brand" id="brand" type="button" aria-label="מסך הבית">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span>
+        ShortCut <small>מכונת הקליפים</small>
+      </button>
+      <div class="top-actions">
+        <button class="status-pill" id="statusPill" type="button" data-state="unknown" title="מצב החיבור לשרת">
+          <span class="dot"></span><span class="lbl" id="statusLabel">בודק חיבור…</span>
+        </button>
+        <button class="btn btn-ghost icon-btn" id="historyBtn" type="button" aria-label="היסטוריה" title="היסטוריה">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+        </button>
+        <button class="btn btn-ghost icon-btn" id="settingsBtn" type="button" aria-label="הגדרות" title="הגדרות">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ HOME ============ -->
+    <section id="homeView">
+      <div class="hero">
+        <h1>סרטון ארוך פנימה.<br /><span class="grad">הקליפים הכי חזקים החוצה.</span></h1>
+        <p>הדבק קישור (YouTube ועוד) או העלה קובץ. המערכת מתמללת, מזהה את הרגעים עם הפוטנציאל הוויראלי הגבוה ביותר, נותנת לכל אחד ציון וחותכת אותם לקליפים אנכיים עם כתוביות.</p>
+      </div>
+
+      <div id="homeBanner"></div>
+
+      <form class="composer" id="composer" novalidate>
+        <div class="tabs" role="tablist" aria-label="מקור הסרטון">
+          <button type="button" class="tab" role="tab" id="tabUrl" aria-selected="true" aria-controls="paneUrl">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+            קישור
+          </button>
+          <button type="button" class="tab" role="tab" id="tabFile" aria-selected="false" aria-controls="paneFile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+            העלאת קובץ
+          </button>
+        </div>
+
+        <div id="paneUrl" role="tabpanel" aria-labelledby="tabUrl">
+          <div class="url-row">
+            <div class="url-input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+              <input class="input lg" id="urlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                     placeholder="הדבק כאן קישור לסרטון…  youtube.com/watch?v=…" aria-label="קישור לסרטון" />
+            </div>
+            <button type="button" class="btn" id="pasteBtn" title="הדבק מהלוח">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              הדבק
+            </button>
+          </div>
+          <div class="hint" id="urlHint">קישור לסרטון בודד: youtube.com/watch?v=… או youtu.be/… (לא פלייליסט או ערוץ)</div>
+        </div>
+
+        <div id="paneFile" role="tabpanel" aria-labelledby="tabFile" hidden>
+          <label class="dropzone" id="dropzone" tabindex="0">
+            <input type="file" id="fileInput" accept="video/*,.mkv,.mov,.mp4,.webm,.avi" hidden />
+            <div id="dropEmpty">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+              <strong>גרור לכאן קובץ וידאו או לחץ לבחירה</strong>
+              <span class="muted">MP4, MOV, MKV, WEBM · עד 2GB · לפחות 45 שניות</span>
+            </div>
+            <div id="dropChosen" class="file-chosen" hidden>
+              <span class="brand-mark" style="width:42px;height:42px;border-radius:11px"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span>
+              <div style="flex:1;min-width:0">
+                <div class="fname" id="fileName"></div>
+                <div class="muted" id="fileMeta" style="font-size:13px"></div>
+              </div>
+              <button type="button" class="btn btn-sm" id="fileClear">החלף</button>
+            </div>
+          </label>
+          <div class="hint" id="fileHint"></div>
+        </div>
+
+        <button type="button" class="options-toggle" id="optionsToggle" aria-expanded="false" aria-controls="optionsPanel">
+          הגדרות חיתוך
+          <span class="options-summary" id="optionsSummary"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+
+        <div class="options" id="optionsPanel" hidden>
+          <div class="opt">
+            <span class="lbl">כמה קליפים</span>
+            <div class="seg" data-opt="clips">
+              <button type="button" data-v="auto">אוטומטי</button>
+              <button type="button" data-v="3">3</button>
+              <button type="button" data-v="5">5</button>
+              <button type="button" data-v="8">8</button>
+              <button type="button" data-v="12">12</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span class="lbl">אורך כל קליפ</span>
+            <div class="seg" data-opt="length">
+              <button type="button" data-v="auto">אוטומטי<small>15–60 שנ'</small></button>
+              <button type="button" data-v="short">קצר<small>15–30 שנ'</small></button>
+              <button type="button" data-v="medium">בינוני<small>30–60 שנ'</small></button>
+              <button type="button" data-v="long">ארוך<small>60–90 שנ'</small></button>
+            </div>
+          </div>
+          <div class="opt">
+            <span class="lbl">פורמט</span>
+            <div class="seg" data-opt="format">
+              <button type="button" data-v="vertical">אנכי 9:16</button>
+              <button type="button" data-v="square">ריבוע 1:1</button>
+              <button type="button" data-v="horizontal">רוחבי 16:9</button>
+            </div>
+          </div>
+          <div class="opt">
+            <span class="lbl">מסגור (Reframe)</span>
+            <div class="seg" data-opt="layout">
+              <button type="button" data-v="auto" title="ה-AI בוחר לכל סרטון">אוטומטי (AI)</button>
+              <button type="button" data-v="plain" title="חיתוך שעוקב אחרי הפנים">מעקב פנים</button>
+              <button type="button" data-v="split" title="שני דוברים אחד מעל השני">שני דוברים</button>
+              <button type="button" data-v="screencast" title="מסך מעל המציג">מסך + מציג</button>
+            </div>
+          </div>
+          <div class="opt">
+            <div class="switch-row">
+              <div><div class="t">כתוביות צרובות</div><div class="d">כבה אם בסרטון המקורי כבר יש כתוביות</div></div>
+              <label class="switch"><input type="checkbox" id="optCaptions" /><span></span></label>
+            </div>
+            <div class="switch-row" style="margin-top:8px">
+              <div><div class="t">זום דינמי</div><div class="d">דחיפה עדינה פנימה ברגעי השיא</div></div>
+              <label class="switch"><input type="checkbox" id="optPunch" /><span></span></label>
+            </div>
+          </div>
+          <div class="opt">
+            <div class="switch-row">
+              <div><div class="t">כותרת הוק על הקליפ</div><div class="d">משפט פתיחה קצר בראש הקליפ</div></div>
+              <label class="switch"><input type="checkbox" id="optHook" /><span></span></label>
+            </div>
+            <div class="hook-styles" id="hookStyles">
+              <button type="button" class="hook-style hs-pill" data-v="pill">Pill</button>
+              <button type="button" class="hook-style hs-classic" data-v="classic">Classic</button>
+              <button type="button" class="hook-style hs-dark" data-v="dark">Dark</button>
+              <button type="button" class="hook-style hs-yellow" data-v="yellow">Yellow</button>
+              <button type="button" class="hook-style hs-red" data-v="red">Red</button>
+              <button type="button" class="hook-style hs-outline" data-v="outline">Outline</button>
+              <button type="button" class="hook-style hs-outline_yellow" data-v="outline_yellow">Outline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-foot">
+          <label class="check">
+            <input type="checkbox" id="rightsCheck" />
+            <span>אני הבעלים של התוכן או שיש לי זכות להשתמש בו.</span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg>
+            <span id="submitLabel">צור קליפים</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="steps-strip" aria-hidden="true">
+        <div class="step-card"><div class="n">1</div><b>הורדה ותמלול</b><span>תמלול מילה-במילה עם חותמות זמן</span></div>
+        <div class="step-card"><div class="n">2</div><b>זיהוי רגעים</b><span>AI מדרג כל קטע 0–100</span></div>
+        <div class="step-card"><div class="n">3</div><b>חיתוך ומסגור</b><span>מעקב פנים, כתוביות והוק</span></div>
+        <div class="step-card"><div class="n">4</div><b>מוכן לפרסום</b><span>כותרות ותיאורים לכל רשת</span></div>
+      </div>
+
+      <section class="recent" id="recentSection" hidden>
+        <div class="section-title"><span>עבודות אחרונות</span><button class="btn btn-ghost btn-sm" id="recentAll" type="button">הכל</button></div>
+        <div class="hist-list" id="recentList"></div>
+      </section>
+    </section>
+
+    <!-- ============ JOB ============ -->
+    <section id="jobView" hidden>
+      <div class="job-head">
+        <div class="src">
+          <div class="eyebrow" id="jobEyebrow">עבודה</div>
+          <h2 id="jobTitle"></h2>
+          <a id="jobSrcLink" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+        <button class="btn" id="newJobBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          סרטון חדש
+        </button>
+      </div>
+
+      <div class="progress-card" id="progressCard">
+        <div class="progress-top">
+          <div class="spinner" id="progSpinner"></div>
+          <div>
+            <div class="title" id="progTitle">מתחיל…</div>
+            <div class="sub" id="progSub"></div>
+          </div>
+          <div class="time ltr" id="progTime">0:00</div>
+        </div>
+        <div class="bar" id="progBar"><i style="width:3%"></i></div>
+        <div class="stages" id="stages"></div>
+        <div id="jobError"></div>
+        <button class="btn btn-ghost btn-sm logs-toggle" id="logsToggle" type="button" aria-expanded="false">הצג לוג מלא</button>
+        <pre class="logs" id="logs" hidden></pre>
+      </div>
+
+      <div class="result-bar" id="resultBar" hidden>
+        <h3 id="resultTitle">הקליפים שלך</h3>
+        <div class="stats" id="resultStats"></div>
+        <div class="spacer"></div>
+        <div class="seg" id="sortSeg" role="group" aria-label="מיון">
+          <button type="button" data-v="score" aria-pressed="true">לפי ציון</button>
+          <button type="button" data-v="time" aria-pressed="false">לפי סדר בסרטון</button>
+        </div>
+        <a class="btn" id="zipBtn" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          הורד הכל (ZIP)
+        </a>
+      </div>
+
+      <div class="clips" id="clips"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    ממשק ל-<a href="https://github.com/mutonby/openshorts" target="_blank" rel="noopener noreferrer">OpenShorts</a> (MIT) · הקליפים נשמרים בשרת שלך
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
