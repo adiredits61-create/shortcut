@@ -30,7 +30,9 @@ services:
     environment:
       - BACKEND_URL=http://backend:8000
     ports:
-      - "${SHORTCUT_PORT:-8080}:80"
+      # SECURITY: bound to this computer only, like the backend. On 0.0.0.0 anyone
+      # on the same Wi-Fi could open the UI and spend the Gemini key in .env.
+      - "127.0.0.1:${SHORTCUT_PORT:-8080}:80"
     depends_on:
       - backend
     restart: unless-stopped
