@@ -1,0 +1,77 @@
+/* ShortCut design tokens: the single source of colour, glass, depth and motion.
+   Every other stylesheet reads these variables; change the system here. */
+
+@property --p   { syntax: "<number>"; inherits: false; initial-value: 0; }   /* score ring fill, animatable */
+@property --ang { syntax: "<angle>";  inherits: false; initial-value: 0deg; } /* rotating gradient borders */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- canvas ---- */
+  --bg: #05060c;
+  --bg-2: #0a0b16;
+
+  /* ---- ink ---- */
+  --text: #f5f5fc;
+  --muted: rgba(226, 228, 255, 0.70);
+  --faint: rgba(214, 216, 245, 0.46);
+
+  /* ---- brand ---- */
+  --violet: #8b5cf6;
+  --violet-2: #a78bfa;
+  --pink: #ff4d8d;
+  --rose: #fb7185;
+  --cyan: #38bdf8;
+  --mint: #34d399;
+  --amber: #fbbf24;
+  --accent: var(--violet);
+  --accent-2: var(--pink);
+  --accent-soft: rgba(139, 92, 246, 0.18);
+  --grad: linear-gradient(120deg, #a78bfa 0%, #8b5cf6 28%, #d946ef 58%, #ff4d8d 82%, #fb7185 100%);
+  --grad-flow: linear-gradient(110deg, #8b5cf6, #d946ef, #ff4d8d, #fb7185, #8b5cf6);
+  --grad-cool: linear-gradient(135deg, #38bdf8, #8b5cf6);
+
+  /* ---- status ---- */
+  --good: #34d399;
+  --ok: #fbbf24;
+  --meh: #fb923c;
+  --bad: #f43f5e;
+
+  /* ---- liquid glass ---- */
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-2: rgba(255, 255, 255, 0.085);
+  --glass-3: rgba(255, 255, 255, 0.13);
+  --glass-deep: rgba(8, 9, 20, 0.55);         /* wells: inputs, tracks, logs */
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --glass-line-2: rgba(255, 255, 255, 0.2);
+  --glass-blur: blur(26px) saturate(185%);
+  --glass-blur-lite: blur(16px) saturate(170%);
+  /* specular rim: bright top edge, faint bottom bounce */
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  --glass-edge: linear-gradient(150deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 32%, rgba(255,255,255,.02) 62%, rgba(255,255,255,.26));
+
+  /* ---- depth ---- */
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 12px 32px -8px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-3: 0 30px 80px -20px rgba(0, 0, 0, 0.75), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  --glow-violet: 0 10px 40px -6px rgba(139, 92, 246, 0.55);
+  --glow-pink: 0 10px 40px -6px rgba(255, 77, 141, 0.5);
+
+  /* ---- shape ---- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --radius: var(--r-md);
+  --radius-sm: var(--r-sm);
+
+  /* ---- motion ---- */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);      /* overshoot: pops, presses */
+  --spring-soft: cubic-bezier(0.25, 1.35, 0.5, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* entrances */
+  --ease-in: cubic-bezier(0.55, 0, 0.75, 0.1);      /* exits */
+  --t-fast: 0.16s;
+  --t-med: 0.32s;
+  --t-slow: 0.6s;
+}

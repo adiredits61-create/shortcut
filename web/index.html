@@ -5,12 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ShortCut — קליפים ויראליים מסרטונים ארוכים</title>
   <meta name="description" content="הדבק קישור לסרטון ארוך וקבל את הרגעים הכי חזקים שלו כקליפים אנכיים, עם ציון ויראליות, כותרות וטקסטים לרשתות." />
-  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="theme-color" content="#05060c" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%23ff4d8d'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='white'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Liquid Glass design system: tokens first, motion last (it overrides entrance timing) -->
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/glass.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/job.css" />
+  <link rel="stylesheet" href="css/overlays.css" />
+  <link rel="stylesheet" href="css/motion.css" />
 </head>
 <body>
   <header class="top">
@@ -37,6 +45,7 @@
     <!-- ============ HOME ============ -->
     <section id="homeView">
       <div class="hero">
+        <div class="eyebrow-chip"><b>AI</b> ציון ויראליות לכל רגע · כתוביות · הוק · מסגור אוטומטי</div>
         <h1>סרטון ארוך פנימה.<br /><span class="grad">הקליפים הכי חזקים החוצה.</span></h1>
         <p>הדבק קישור (YouTube ועוד) או העלה קובץ. המערכת מתמללת, מזהה את הרגעים עם הפוטנציאל הוויראלי הגבוה ביותר, נותנת לכל אחד ציון וחותכת אותם לקליפים אנכיים עם כתוביות.</p>
       </div>
@@ -238,6 +247,7 @@
   </footer>
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="fx.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

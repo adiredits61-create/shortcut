@@ -1,0 +1,56 @@
+/* Liquid Glass: one recipe shared by every floating surface.
+   Layers (back to front): blurred + saturated backdrop -> tinted fill ->
+   specular rim (box-shadow) -> gradient edge (::before) -> cursor light (::after).
+   fx.js feeds --mx / --my so the light follows the pointer. */
+
+.composer, .progress-card, .clip, .modal, .drawer, .step-card,
+.hist-item, .banner, .toast, .result-bar .chip, .skeleton {
+  position: relative;
+  background: linear-gradient(160deg, var(--glass-2), var(--glass) 45%, rgba(255,255,255,0.03));
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  border: 0;
+  box-shadow: var(--glass-rim), var(--shadow-2);
+  isolation: isolate;
+}
+
+/* gradient rim: bright where the light hits (top-start), dim in the middle */
+.composer::before, .progress-card::before, .clip::before, .modal::before, .drawer::before,
+.step-card::before, .hist-item::before, .banner::before, .toast::before, .skeleton::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* cursor light: a soft specular bloom that tracks the pointer */
+.composer::after, .progress-card::after, .clip::after, .step-card::after, .hist-item::after, .modal::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(255,255,255,0.10), transparent 45%);
+  opacity: 0; transition: opacity var(--t-med) var(--ease-out);
+}
+.composer:hover::after, .progress-card:hover::after, .clip:hover::after,
+.step-card:hover::after, .hist-item:hover::after, .modal:hover::after { opacity: 1; }
+
+/* heavier glass for things that float above everything */
+.modal, .drawer {
+  background: linear-gradient(160deg, rgba(40, 36, 70, 0.72), rgba(16, 16, 32, 0.78));
+  backdrop-filter: blur(40px) saturate(190%); -webkit-backdrop-filter: blur(40px) saturate(190%);
+  box-shadow: var(--glass-rim), var(--shadow-3);
+}
+.toast {
+  background: linear-gradient(160deg, rgba(48, 44, 80, 0.78), rgba(22, 22, 40, 0.82));
+  box-shadow: var(--glass-rim), var(--shadow-3);
+}
+
+/* wells: recessed glass for inputs, tracks and code */
+.input, .tabs, .seg, .bar, .logs, .text-block, .range-val, code.k, .conn-result {
+  background: var(--glass-deep);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,0.07), 0 1px 0 rgba(255,255,255,0.05);
+  border: 0;
+}
+
+/* Browsers without backdrop-filter get a solid, readable fill instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .composer, .progress-card, .clip, .step-card, .hist-item, .banner, .skeleton { background: #15152a; }
+  .modal, .drawer, .toast, header.top .wrap { background: #1b1b33; }
+}

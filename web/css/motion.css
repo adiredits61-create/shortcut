@@ -1,0 +1,55 @@
+/* Motion: every keyframe in one place, the home-screen entrance choreography,
+   and the reduced-motion switch. Timing tokens live in tokens.css. */
+
+/* ---------- Entrance choreography (home) ---------- */
+.hero .eyebrow-chip { animation: rise .7s .05s var(--ease-out) both; }
+.hero h1            { animation: rise-blur .9s .12s var(--ease-out) both; }
+.hero p             { animation: rise .8s .24s var(--ease-out) both; }
+.composer           { animation: rise-scale .9s .32s var(--spring-soft) both; }
+.steps-strip .step-card { animation: rise .7s var(--ease-out) both; }
+.steps-strip .step-card:nth-child(1) { animation-delay: .5s; }
+.steps-strip .step-card:nth-child(2) { animation-delay: .58s; }
+.steps-strip .step-card:nth-child(3) { animation-delay: .66s; }
+.steps-strip .step-card:nth-child(4) { animation-delay: .74s; }
+.recent { animation: rise .7s .8s var(--ease-out) both; }
+#jobView:not([hidden]) .clips { animation: none; }
+
+/* ---------- Keyframes ---------- */
+@keyframes aurora {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(-3vmax, 2vmax, 0) rotate(8deg) scale(1.06); }
+  100% { transform: translate3d(2vmax, -2vmax, 0) rotate(-6deg) scale(1.03); }
+}
+@keyframes flow    { to { background-position: -260% 0; } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes shimmer { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+@keyframes sweep   { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+@keyframes orbit   { to { --ang: 360deg; } }
+@keyframes ring-fill { from { --p: 0; } }
+@keyframes ping    { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes breathe { 50% { opacity: .45; transform: scale(.82); } }
+@keyframes float   { 50% { transform: translateY(-6px); } }
+@keyframes ripple  { to { transform: scale(28); opacity: 0; } }
+@keyframes shake   { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+@keyframes rise       { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rise-blur  { from { opacity: 0; transform: translateY(18px); filter: blur(12px); } }
+@keyframes rise-scale { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+@keyframes pop-in     { from { opacity: 0; transform: scale(.85); } }
+@keyframes unfold     { from { opacity: 0; transform: translateY(-8px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes card-in    { from { opacity: 0; transform: translateY(30px) scale(.94) rotateX(8deg); } }
+
+@keyframes fade-in  { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes modal-in  { from { opacity: 0; transform: translateY(26px) scale(.9); filter: blur(8px); } }
+@keyframes modal-out { to   { opacity: 0; transform: translateY(12px) scale(.94); filter: blur(4px); } }
+@keyframes drawer-in  { from { opacity: .4; transform: translateX(var(--from, 110%)); } }
+@keyframes drawer-out { to   { opacity: 0; transform: translateX(var(--from, 110%)); } }
+@keyframes toast-in  { from { opacity: 0; transform: translateY(30px) scale(.8); filter: blur(6px); } }
+@keyframes toast-out { to   { opacity: 0; transform: translateY(14px) scale(.9); filter: blur(4px); } }
+
+/* ---------- Accessibility: people who asked for less motion get none ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .clip { transform: none !important; }
+}

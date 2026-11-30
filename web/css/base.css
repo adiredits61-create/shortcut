@@ -1,0 +1,123 @@
+/* Base: reset, the living aurora canvas behind the glass, page layout, header island. */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--bg); scrollbar-color: rgba(255,255,255,.18) transparent; }
+body {
+  background: transparent;
+  color: var(--text);
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+::selection { background: rgba(217, 70, 239, 0.45); color: #fff; }
+:focus-visible { outline: 2px solid var(--violet-2); outline-offset: 3px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.24); background-clip: padding-box; border: 3px solid transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Aurora: the colour that the glass refracts ----------
+   Two fixed layers under everything. Only transform/opacity animate (GPU). */
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(38vmax 32vmax at 78% 12%, rgba(139, 92, 246, 0.42), transparent 62%),
+    radial-gradient(34vmax 30vmax at 12% 28%, rgba(255, 77, 141, 0.26), transparent 62%),
+    radial-gradient(30vmax 26vmax at 62% 78%, rgba(56, 189, 248, 0.20), transparent 62%),
+    radial-gradient(26vmax 22vmax at 22% 88%, rgba(217, 70, 239, 0.20), transparent 62%),
+    var(--bg);
+  animation: aurora 28s var(--ease-out) infinite alternate;
+}
+/* film grain + vignette keep the gradients from banding and frame the page */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 0%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Layout ---------- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Header: a floating glass island, not a full-width bar */
+header.top { position: sticky; top: 0; z-index: 20; padding: 12px 0 0; pointer-events: none; }
+header.top .wrap {
+  pointer-events: auto;
+  position: relative;
+  display: flex; align-items: center; gap: 14px; height: 60px;
+  max-width: 1140px; padding: 0 10px 0 12px;
+  border-radius: var(--r-lg);
+  background: rgba(14, 14, 28, 0.42);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-rim), var(--shadow-2);
+}
+header.top .wrap::before { /* liquid rim */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.3px;
+  text-decoration: none; cursor: pointer; background: none; border: 0; padding: 4px; border-radius: 14px;
+  transition: transform var(--t-med) var(--spring);
+}
+.brand:hover { transform: scale(1.03); }
+.brand:active { transform: scale(0.97); }
+.brand-mark {
+  position: relative; width: 34px; height: 34px; border-radius: 11px; background: var(--grad);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 6px rgba(0,0,0,.2), var(--glow-violet);
+}
+.brand-mark::after { /* glossy cap */
+  content: ""; position: absolute; inset: 0 0 50% 0; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0));
+}
+.brand-mark svg { position: relative; width: 17px; height: 17px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.brand small { font-weight: 500; color: var(--faint); font-size: 13px; margin-inline-start: 2px; }
+.top-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 6px; }
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 500;
+  padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: var(--glass-rim);
+  transition: background var(--t-fast), transform var(--t-med) var(--spring);
+}
+.status-pill:hover { background: var(--glass-2); }
+.status-pill:active { transform: scale(0.96); }
+.status-pill .dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.status-pill[data-state="ok"] { color: #b7f5d8; }
+.status-pill[data-state="ok"] .dot { background: var(--good); box-shadow: 0 0 10px var(--good); }
+.status-pill[data-state="ok"] .dot::after { /* sonar ping: the server is alive */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--good);
+  animation: ping 2.2s var(--ease-out) infinite;
+}
+.status-pill[data-state="down"] { color: #ffb4c0; }
+.status-pill[data-state="down"] .dot { background: var(--bad); box-shadow: 0 0 10px var(--bad); }
+.status-pill[data-state="demo"] .dot { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+
+footer.foot { text-align: center; color: var(--faint); font-size: 12.5px; padding: 18px 0 34px; }
+footer.foot a { color: var(--muted); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); }
+footer.foot a:hover { color: var(--text); border-color: var(--violet-2); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  header.top { padding-top: 8px; }
+  header.top .wrap { margin: 0 10px; height: 56px; }
+  .brand small { display: none; }
+  .status-pill .lbl { display: none; }
+  .status-pill { padding: 9px; }
+}

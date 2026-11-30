@@ -51,7 +51,8 @@
       if (k === 'class') el.className = v;
       else if (k === 'html') el.innerHTML = v;
       else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-      else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+      // CSS variables (--p, --c) are ignored by Object.assign on el.style; they need setProperty.
+      else if (k === 'style' && typeof v === 'object') for (const [p, pv] of Object.entries(v)) { if (p.startsWith('--')) el.style.setProperty(p, String(pv)); else el.style[p] = pv; }
       else el.setAttribute(k, v === true ? '' : v);
     }
     for (const c of children.flat()) {
@@ -101,11 +102,12 @@
     if (s < 86400) return `לפני ${Math.round(s / 3600)} שע'`;
     return new Date(ts).toLocaleDateString('he-IL', { day: 'numeric', month: 'short' });
   }
+  // Exit animation from fx.js when it loaded; a plain remove otherwise.
+  function leave(el) { if (window.scLeave) window.scLeave(el); else el.remove(); }
   function toast(msg, kind) {
     const t = h('div', { class: 'toast' + (kind === 'err' ? ' err' : '') }, msg);
     $('#toasts').append(t);
-    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; }, 2600);
-    setTimeout(() => t.remove(), 3000);
+    setTimeout(() => leave(t), 2800);
   }
   async function copyText(text, btn) {
     try {
@@ -579,7 +581,7 @@
   // ---------------------------------------------------------------- modal / drawer
   function modal({ title, body, actions }) {
     const ov = h('div', { class: 'overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-    const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+    const close = () => { leave(ov); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     const ft = h('div', { class: 'modal-ft' }, (actions || [{ label: 'סגור' }]).map((a) =>
       h('button', { class: 'btn' + (a.primary ? ' btn-primary' : ''), type: 'button', onclick: () => { if (a.keepOpen) { a.onClick && a.onClick(close); return; } close(); a.onClick && a.onClick(); } }, a.label)));
@@ -595,7 +597,7 @@
   }
   function drawer(title, body) {
     const ov = h('div', { class: 'overlay drawer-overlay', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
-    const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+    const close = () => { leave(ov); document.removeEventListener('keydown', onKey); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     ov.append(h('div', { class: 'drawer' },
       h('div', { class: 'modal-hd' }, h('h3', {}, title), h('button', { class: 'btn btn-ghost icon-btn', type: 'button', 'aria-label': 'סגור', onclick: close }, svg(ICON.x))),
